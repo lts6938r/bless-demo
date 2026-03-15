@@ -1,0 +1,32 @@
+<!--index.wxml-->
+<view class="container">
+ 
+ 
+  
+  <view class="userinfo">
+    <view class="username-wrapper">
+      <text class="nickname-label">姓名</text>
+      <input class="name-input" name="userName" bindinput='getInputName' placeholder="请输入姓名" />
+    </view>
+    <view class="nickname-wrapper">
+      <text class="nickname-label">学院</text>
+      <picker bindchange="changePicker1" mode = "selector" value="{{multiIndex1}}" range="{{multiArray1}}" style="color: white; font-size: 2vh;">
+      <view class="tui-picker-detail">
+    {{multiArray1[multiIndex1]}}
+      </view>
+      </picker>
+    </view>
+    <view class="time-wrapper">
+      <text class="nickname-label">入学或入职时间</text>
+      <picker bindchange="changePicker2" mode = "selector" value="{{multiIndex2}}" range="{{multiArray2}}" style="color: white; font-size: 2vh;">
+      <view class="tui-picker-detail">
+      {{multiArray2[multiIndex2]}}
+      </view>
+      </picker>
+    </view>
+  </view>
+  <view class="doll-container">
+      
+      <button bind:tap="bless" class="bless-button">点击送祝福</button>
+  </view>
+</view>

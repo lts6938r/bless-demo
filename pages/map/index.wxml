@@ -1,0 +1,158 @@
+<!--index.wxml-->
+<view class="{{isShow ? 'swiper-con' : 'disactive'}}">
+  <swiper class="swiper-con-swiper" vertical="true" autoplay="true" circular="true" interval="1000" duration="1500"
+  display-multiple-items='2' easing-function="easeInOutCubic">
+  <block wx:for-index="idx" wx:for='{{members}}' wx:key="index">
+    <swiper-item class="swiper-item">
+      <view class="box_item">
+        <text>{{item}}</text>
+      </view>
+    </swiper-item>
+  </block>
+</swiper>
+</view>
+
+<view class="container">
+ <image src="./map.jpg" class="map-image" mode="widthFix"></image>
+ <view class="point-box">
+  <!-- <view class="nanhai">
+  </view> -->
+  <view class="point {{flash.xinjiang ? 'flash' : 'unvisible'}}" id="xinjiang"></view>
+  <view class="point {{flash.xizang ? 'flash' : 'unvisible'}}" id="xizang"></view>
+  <!-- 华北地区 -->
+  <view class="point {{flash.beijing ? 'flash' : 'unvisible'}}" id="beijing"></view>
+  <view class="point {{flash.tianjin ? 'flash' : 'unvisible'}}" id="tianjin"></view>
+  <view class="point {{flash.hebei ? 'flash' : 'unvisible'}}" id="hebei"></view>
+  <view class="point {{flash.shanxi ? 'flash' : 'unvisible'}}" id="shanxi"></view>
+  <view class="point {{flash.neimenggu ? 'flash' : 'unvisible'}}" id="neimenggu"></view>
+  <!-- 东北地区 -->
+  <view class="point {{flash.liaoning ? 'flash' : 'unvisible'}}" id="liaoning"></view>
+  <view class="point {{flash.jilin ? 'flash' : 'unvisible'}}" id="jilin"></view>
+  <view class="point {{flash.heilongjiang ? 'flash' : 'unvisible'}}" id="heilongjiang"></view>
+  <!-- 华东地区 -->
+  <view class="point {{flash.shanghai ? 'flash' : 'unvisible'}}" id="shanghai"></view>
+  <view class="point {{flash.jiangsu ? 'flash' : 'unvisible'}}" id="jiangsu"></view>
+  <view class="point {{flash.zhejiang ? 'flash' : 'unvisible'}}" id="zhejiang"></view>
+  <view class="point {{flash.anhui ? 'flash' : 'unvisible'}}" id="anhui"></view>
+  <view class="point {{flash.fujian ? 'flash' : 'unvisible'}}" id="fujian"></view>
+  <view class="point {{flash.jiangxi ? 'flash' : 'unvisible'}}" id="jiangxi"></view>
+  <view class="point {{flash.shandong ? 'flash' : 'unvisible'}}" id="shandong"></view>
+  <!-- 华中地区 -->
+  <view class="point {{flash.henan ? 'flash' : 'unvisible'}}" id="henan"></view>
+  <view class="point {{flash.hubei ? 'flash' : 'unvisible'}}" id="hubei"></view>
+  <view class="point {{flash.hunan ? 'flash' : 'unvisible'}}" id="hunan"></view>
+  <!-- 华南地区 -->
+  <view class="point {{flash.guangdong ? 'flash' : 'unvisible'}}" id="guangdong"></view>
+  <view class="point {{flash.guangxi ? 'flash' : 'unvisible'}}" id="guangxi"></view>
+  <view class="point {{flash.hainan ? 'flash' : 'unvisible'}}" id="hainan"></view>
+  <!-- 西南地区 -->
+  <view class="point {{flash.chongqing ? 'flash' : 'unvisible'}}" id="chongqing"></view>
+  <view class="point {{flash.sichuan ? 'flash' : 'unvisible'}}" id="sichuan"></view>
+  <view class="point {{flash.guizhou ? 'flash' : 'unvisible'}}" id="guizhou"></view>
+  <view class="point {{flash.yunnan ? 'flash' : 'unvisible'}}" id="yunnan"></view>
+  <view class="point {{flash.xizang ? 'flash' : 'unvisible'}}" id="xizang"></view>
+  <!-- 西北地区 -->
+  <view class="point {{flash.shaanxi ? 'flash' : 'unvisible'}}" id="shaanxi"></view>
+  <view class="point {{flash.gansu ? 'flash' : 'unvisible'}}" id="gansu"></view>
+  <view class="point {{flash.qinghai ? 'flash' : 'unvisible'}}" id="qinghai"></view>
+  <view class="point {{flash.ningxia ? 'flash' : 'unvisible'}}" id="ningxia"></view>
+
+  <!-- 港澳台地区 -->
+  <view class="point {{flash.hongkong ? 'flash' : 'unvisible'}}" id="hongkong"></view>
+  <view class="point {{flash.macao ? 'flash' : 'unvisible'}}" id="macao"></view>
+  <view class="point {{flash.taiwan ? 'flash' : 'unvisible'}}" id="taiwan"></view>
+  <view class="point {{flash.haiwai ? 'flash' : 'unvisible'}}" id="haiwai"></view>
+</view>
+  
+</view>
+
+<view class="{{isShow ? 'table-container' : 'disactive'}}">  
+  <view class="table">  
+    <view class="table-header">  
+      <view class="table-row">  
+        <view class="table-cell">排名</view>  
+        <view class="table-cell">地区</view>  
+        <view class="table-cell">点亮人数</view>  
+      </view>  
+    </view>  
+    <view class="table-body">  
+      <block wx:for="{{visibleRows}}" wx:key="rank">  
+        <view class="table-row">  
+          <view class="table-cell">{{item.rank}}</view>  
+          <view class="table-cell">{{item.region}}</view>  
+          <view class="table-cell">{{item.lights}}</view>  
+        </view>  
+      </block>  
+      <view class="expand-button" wx:if="{{tableData.length > 5 && !isExpanded}}" bindtap="expandTable">展开更多</view>  
+    </view>  
+  </view>  
+</view>
+
+<view class="{{isShow ? 'bless-box' : 'disactive'}}">
+  
+  <view hidden="{{!selectedProvince==''}}">在下方选择您的省份</view>
+  <view hidden="{{selectedProvince==''}}">当前选择的省份为：{{selectedProvince}}</view>
+</view>
+<view class="{{isShow ? 'disactive' : 'button-box'}}">
+  <!-- 华北地区 -->
+  <button bind:tap="clickProvince" id="b-beijing" data-province-name="北京">北京</button>
+  <button bind:tap="clickProvince" id="b-tianjin" data-province-name="天津">天津</button>
+  <button bind:tap="clickProvince" id="b-hebei" data-province-name="河北">河北</button>
+  <button bind:tap="clickProvince" id="b-shanxi" data-province-name="山西">山西</button>
+  <button bind:tap="clickProvince" id="b-neimenggu" data-province-name="内蒙古">内蒙古</button>
+  <!-- 东北地区 -->
+  <button bind:tap="clickProvince" id="b-liaoning" data-province-name="辽宁">辽宁</button>
+  <button bind:tap="clickProvince" id="b-jilin" data-province-name="吉林">吉林</button>
+  <button bind:tap="clickProvince" id="b-heilongjiang" data-province-name="黑龙江">黑龙江</button>
+  <!-- 华东地区 -->
+  <button bind:tap="clickProvince" id="b-shanghai" data-province-name="上海">上海</button>
+  <button bind:tap="clickProvince" id="b-jiangsu" data-province-name="江苏">江苏</button>
+  <button bind:tap="clickProvince" id="b-zhejiang" data-province-name="浙江">浙江</button>
+  <button bind:tap="clickProvince" id="b-anhui" data-province-name="安徽">安徽</button>
+  <button bind:tap="clickProvince" id="b-fujian" data-province-name="福建">福建</button>
+  <button bind:tap="clickProvince" id="b-jiangxi" data-province-name="江西">江西</button>
+  <button bind:tap="clickProvince" id="b-shandong" data-province-name="山东">山东</button>
+  <!-- 华中地区 -->
+  <button bind:tap="clickProvince" id="b-henan" data-province-name="河南">河南</button>
+  <button bind:tap="clickProvince" id="b-hubei" data-province-name="湖北">湖北</button>
+  <button bind:tap="clickProvince" id="b-hunan" data-province-name="湖南">湖南</button>
+  <!-- 华南地区 -->
+  <button bind:tap="clickProvince" id="b-guangdong" data-province-name="广东">广东</button>
+  <button bind:tap="clickProvince" id="b-guangxi" data-province-name="广西">广西</button>
+  <button bind:tap="clickProvince" id="b-hainan" data-province-name="海南">海南</button>
+  <!-- 西南地区 -->
+  <button bind:tap="clickProvince" id="b-chongqing" data-province-name="重庆">重庆</button>
+  <button bind:tap="clickProvince" id="b-sichuan" data-province-name="四川">四川</button>
+  <button bind:tap="clickProvince" id="b-guizhou" data-province-name="贵州">贵州</button>
+  <button bind:tap="clickProvince" id="b-yunnan" data-province-name="云南">云南</button>
+  <button bind:tap="clickProvince" id="b-xizang" data-province-name="西藏">西藏</button>
+  <!-- 西北地区 -->
+  <button bind:tap="clickProvince" id="b-shaanxi" data-province-name="陕西">陕西</button>
+  <button bind:tap="clickProvince" id="b-gansu" data-province-name="甘肃">甘肃</button>
+  <button bind:tap="clickProvince" id="b-qinghai" data-province-name="青海">青海</button>
+  <button bind:tap="clickProvince" id="b-ningxia" data-province-name="宁夏">宁夏</button>
+  <button bind:tap="clickProvince" id="b-xinjiang" data-province-name="新疆">新疆</button>
+  <button bind:tap="clickProvince" id="b-hongkong" data-province-name="香港">香港</button>
+  <button bind:tap="clickProvince" id="b-macao" data-province-name="澳门">澳门</button>
+<button bind:tap="clickProvince" id="b-taiwan" data-province-name="台湾">台湾</button>
+<button bind:tap="clickProvince" id="b-haiwai" data-province-name="海外">海外</button>
+</view>
+
+<view class="bless-box">
+
+  <input bindinput="getInputValue"
+  class="{{isShow ? 'disactive' : 'bless-box-input'}}"
+    placeholder="您的祝福"
+    value="{{inputValue}}"
+  />
+
+  <view class="{{isShow ? 'disactive' : 'zhufu-wrapper'}}">
+      <picker bindchange="changeZhufuPicker" mode = "selector" value="{{zhufuIndex}}" range="{{zhufuArray}}" style="color: white; font-size: 2vh;">
+      <button size='mini' type="default"  id="houxuan">选择候选祝福语</button>
+      </picker>
+  </view>
+  <button bind:tap="back" class="{{isShow ? 'bless-box-btn' : 'disactive'}}">返回</button>
+  <button bind:tap="sendBless" class="{{isShow ? 'disactive' : 'bless-box-btn'}}">发送祝福</button>
+  <button bind:tap="save" class="{{isShow ? 'bless-box-btn' : 'disactive'}}">领取纪念卡</button>
+  
+</view>

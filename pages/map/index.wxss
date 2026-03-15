@@ -1,0 +1,423 @@
+/**index.wxss**/
+page{
+  background-color: rgb(150, 30, 25);
+}
+.swiper-con{
+  position: fixed;
+  display: flex;
+  height: 310rpx;
+  width: 100%;
+  justify-content: center;
+  z-index: 999;
+  /* background-color: black; */
+}
+
+.disactive{
+  display: none;
+}
+
+.swiper-con-swiper{
+  width: 710rpx;
+  height: 300rpx;
+  /* background-color: rgb(247, 186, 18); */
+  float: none;
+  z-index: 9999;
+}
+
+.swiper-item{
+  z-index: 999;
+  height: 10rpx;
+  /* background-color: red; */
+}
+
+.box_item {
+  z-index: 99;
+  height: 80rpx;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 23rpx;
+  padding: 0 16rpx 0;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 80rpx;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  padding-bottom: 84%;
+  overflow: hidden;
+  
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.point-box{
+  /* position: absolute;
+  width: 100vw;
+  height: 52vh;
+  background-color: rgba(13, 148, 238, 0.9);
+  margin-top: -53vh;
+  z-index: 9999; */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background-color: rgba(13, 148, 238, 0.5); */
+}
+
+.point {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border-radius: 50%;
+  animation: none; 
+  z-index: 99999;
+}
+
+.unvisible{
+  display: none; 
+}
+
+/* 华北地区 */
+#beijing {
+  left:calc(50% + 20.5vw); 
+  top: calc(50% - 7vh);
+}
+
+#tianjin {
+  left:calc(50% + 25vw); 
+  top: calc(50% - 5.5vh);
+}
+
+#hebei {
+  left:calc(50% + 19vw); 
+  top: calc(50% - 5.5vh);
+}
+
+#shanxi {
+  left:calc(50% + 14vw); 
+  top: calc(50% - 4vh);
+}
+
+#neimenggu {
+  left:calc(50% + 8vw); 
+  top: calc(50% - 7vh);
+}
+
+/* 东北地区 */
+#liaoning {
+  left:calc(50% + 31vw); 
+  top: calc(50% - 8vh);
+}
+
+#jilin {
+  left:calc(50% + 36vw); 
+  top: calc(50% - 10.5vh);
+}
+
+#heilongjiang {
+  left:calc(50% + 35vw); 
+  top: calc(50% - 14.5vh);
+}
+
+/* 华东地区 */
+#shanghai {
+  left:calc(50% + 33vw); 
+  top: calc(50% + 3vh);
+}
+
+#jiangsu {
+  left:calc(50% + 28vw); 
+  top: calc(50% + 0.5vh);
+}
+
+#zhejiang {
+  left:calc(50% + 30vw); 
+  top: calc(50% + 4.8vh);
+}
+
+#anhui {
+  left:calc(50% + 24vw); 
+  top: calc(50% + 2.5vh);
+}
+
+#fujian {
+  left:calc(50% + 26.5vw); 
+  top: calc(50% + 8.5vh);
+}
+
+#jiangxi {
+  left:calc(50% + 22.5vw); 
+  top: calc(50% + 7vh);
+}
+
+#shandong {
+  left:calc(50% + 23vw); 
+  top: calc(50% - 3vh);
+}
+
+/* 华中地区 */
+#henan {
+  left:calc(50% + 17vw); 
+  top: calc(50% + 0.5vh);
+}
+
+#hubei {
+  left:calc(50% + 16vw); 
+  top: calc(50% + 2.5vh);
+}
+
+#hunan {
+  left:calc(50% + 15.5vw); 
+  top: calc(50% + 6.5vh);
+}
+
+/* 华南地区 */
+#guangdong {
+  left:calc(50% + 19vw); 
+  top: calc(50% + 11vh);
+}
+
+#guangxi {
+  left:calc(50% + 10vw); 
+  top: calc(50% + 11vh);
+}
+
+#hainan {
+  left:calc(50% + 11.5vw); 
+  top: calc(50% + 15vh);
+}
+
+/* 西南地区 */
+#chongqing {
+  left: calc(50% + 6vw); 
+  top: calc(50% + 4.2vh);
+}
+
+#sichuan {
+  left: calc(50% - 3vw); 
+  top: calc(50% + 4vh);
+}
+
+#guizhou {
+  left: calc(50% + 5vw); 
+  top: calc(50% + 8vh);
+}
+
+#yunnan {
+  left: calc(50% - 3vw); 
+  top: calc(50% + 10vh);
+}
+
+#xizang {
+  left: calc(50% - 25vw); 
+  top: calc(50% + 2.5vh);
+}
+
+/* 西北地区 */
+#shaanxi {
+  left: calc(50% + 8vw); 
+  top: calc(50% + 0.5vh);
+}
+
+#gansu {
+  left: calc(50% + 2vw); 
+  top: calc(50% - 1vh);
+}
+
+#qinghai {
+  left: calc(50% - 12vw); 
+  top: calc(50% - 2vh);
+}
+
+#ningxia {
+  left: calc(50% + 4vw); 
+  top: calc(50% - 3vh);
+}
+
+#xinjiang {
+  left: calc(50% - 28vw); 
+  top: calc(50% - 8vh);
+}
+
+/* 港澳台地区 */
+#hongkong {
+  left:calc(50% + 21vw); 
+  top: calc(50% + 12vh);
+}
+
+#macao {
+  left:calc(50% + 18vw); 
+  top: calc(50% + 13vh);
+}
+
+#taiwan {
+  left:calc(50% + 32vw); 
+  top: calc(50% + 10vh);
+}
+
+@keyframes flash {  
+  0% { opacity: 0; }  
+  25%{opacity: 1;}
+  50% { opacity: 0; }  
+  85%{opacity: 1;}
+  100%{opacity: 0;}
+}  
+
+.flash {  
+  animation: flash 3s infinite;  
+  animation-fill-mode: forwards;  
+}
+
+.button-box {  
+  display: flex;  
+  position: relative;
+  height: 27vh;  
+  flex-wrap: wrap;  
+  justify-content: flex-start; 
+  align-items: flex-start; 
+  /* background-color: white; */
+  z-index: 99999;
+}  
+  
+.button-box button {  
+  /* background-color: rgb(214, 101, 9);   */
+  background-color: #ffffff;
+  border: 1px solid rgb(194, 69, 47);  
+  color: black;
+  font-size: 18rpx;  
+  height: 50rpx; 
+  
+  padding: 5rpx 0rpx;
+  width: calc((100% - 6rpx) / 7);  
+  text-align: center;  
+}  
+
+.bless-box{
+  display: flex;
+  position: relative;
+  width: 100%;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: row;
+  box-sizing: border-box;
+  padding-bottom: 2vh;
+  z-index: 99;
+  /* background-color: palegreen; */
+}
+
+.bless-box view{
+  font-size: 28rpx;
+  color: orange;
+  margin-bottom: 10rpx;
+}
+
+.bless-box-input{
+  border: 1px solid rgb(248, 154, 77);
+  width: 100%;
+  height: 65rpx;
+  border-radius: 20rpx;
+  padding-left: 20rpx;
+  padding-bottom: 5rpx;
+  margin-bottom: 10rpx;
+  color: white;
+  font-size: 30rpx;
+}
+
+.bless-box-btn{
+  width: 240rpx;
+  color:white;
+  padding: 10rpx;
+  background-color: rgb(214, 101, 9);
+  border: 1px solid rgb(194, 69, 47);
+  border-radius: 30% 30% 30% 30%  ;
+  font-size: 28rpx;
+}
+
+.bless-box-btn:last-child{
+  margin-left: -20rpx;
+}
+
+.nanhai{
+  position: absolute;
+  width: 12.4vw;
+  height: 8.7vh;
+  left:calc(50% + 37vw); 
+  top: calc(50% + 10.7vh);
+  border: 4rpx black;
+  box-sizing: border-box;
+  border-style: dashed;
+  background-color: transparent;
+}
+
+.zhufu-wrapper{
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: 100%; 
+}
+
+#houxuan{
+  background-color: transparent;
+  color: rgb(255, 153, 0);
+  font-size: 1rem;
+  border: none;
+}
+
+/* 表格相关 */
+.table-container {  
+  padding: 10px;  
+}  
+  
+.table {  
+  width: 100%;  
+}  
+  
+.table-header, .table-body {  
+  display: flex;  
+  flex-direction: column;  
+}  
+  
+.table-row {  
+  display: flex;  
+  background-color: #ffffff;  
+  border-radius: 4vw; 
+  margin-bottom: .5vh;  
+  /* box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);  */
+}  
+  
+.table-cell {  
+  flex: 1;  
+  border: none; 
+  padding: 2.4vw;   
+  text-align: center;  
+}  
+  
+.table-header .table-cell {  
+  background-color: #f2f2f2; 
+  font-weight: bold; 
+  border-radius: 4vw; 
+}
+
+.expand-button{
+  font-size: 28rpx;
+  color: white;
+  text-align: center;
+}

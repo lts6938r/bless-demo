@@ -1,0 +1,21 @@
+<!--index.wxml-->
+
+<view class="container">
+  <view class="bless-result">
+      <view>
+      亲爱的<text>{{cc}}</text>：
+      </view>
+      <view>
+      叮-您的祝福已送达！
+      </view>
+      <view>
+        您是第<text>{{blessCount}}</text>位为新疆大学送上祝福的朋友。
+      </view>
+      <view>
+      献上小团籽的感谢，祝您学习、工作顺利，阖家幸福安康！
+      </view>
+  </view>
+
+</view>
+
+
